@@ -1,7 +1,33 @@
 @import "tailwindcss";
 
+@theme {
+  --color-primary: #6750A4;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #4A3B78;
+  --color-on-primary-container: #EADDFF;
+  --color-secondary: #00A896;
+  --color-secondary-container: #1E3A38;
+  --color-on-secondary-container: #A6F2E6;
+  --color-surface: #141218;
+  --color-surface-container-low: #1D1B20;
+  --color-surface-container-high: #2B2930;
+  --color-outline: #938F99;
+}
+
 @layer base {
   :root {
+    --primary: #6750A4;
+    --on-primary: #FFFFFF;
+    --primary-container: #4A3B78;
+    --on-primary-container: #EADDFF;
+    --secondary: #00A896;
+    --secondary-container: #1E3A38;
+    --on-secondary-container: #A6F2E6;
+    --surface: #141218;
+    --surface-container-low: #1D1B20;
+    --surface-container-high: #2B2930;
+    --outline: #938F99;
+
     --bg-main: #0F172A;
     --card-main: #1C2436;
     --card-sec: #232D42;

@@ -8,16 +8,16 @@ export const ProfileModal: React.FC = () => {
 
   const [name, setName] = useState(studentProfile.name);
   const [studentId, setStudentId] = useState(studentProfile.studentId);
-  const [email, setEmail] = useState(studentProfile.email || 'a.mohammadi@example.com');
-  const [phone, setPhone] = useState(studentProfile.phone || '09123456789');
+  const [email, setEmail] = useState(studentProfile.email || '');
+  const [phone, setPhone] = useState(studentProfile.phone || '');
   const [field, setField] = useState(studentProfile.field || 'مهندسی کامپیوتر');
 
   useEffect(() => {
     if (activeModal === 'profile') {
       setName(studentProfile.name);
       setStudentId(studentProfile.studentId);
-      setEmail(studentProfile.email || 'a.mohammadi@example.com');
-      setPhone(studentProfile.phone || '09123456789');
+      setEmail(studentProfile.email || '');
+      setPhone(studentProfile.phone || '');
       setField(studentProfile.field || 'مهندسی کامپیوتر');
     }
   }, [activeModal, studentProfile]);
@@ -82,7 +82,20 @@ export const ProfileModal: React.FC = () => {
               </div>
             </div>
             <div className="flex-1 min-w-0">
-              <h3 className="text-base font-bold text-white truncate">{name || 'کاربر جدید'}</h3>
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className="text-base font-bold text-white truncate">{name || 'کاربر جدید'}</h3>
+                {studentProfile.role === 'admin' ? (
+                  <span className="px-2 py-0.5 bg-amber-500/20 text-amber-400 border border-amber-500/40 rounded-full text-[10px] font-bold shrink-0 flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                    مدیر سیستم (ادمین)
+                  </span>
+                ) : (
+                  <span className="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-full text-[10px] font-semibold shrink-0 flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    دانشجو (Firebase)
+                  </span>
+                )}
+              </div>
               <p className="text-xs text-slate-400 mt-0.5 truncate">
                 {field} • شماره دانشجویی: {studentId}
               </p>

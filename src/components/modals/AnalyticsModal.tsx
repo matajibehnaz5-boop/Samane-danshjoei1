@@ -77,8 +77,8 @@ export const AnalyticsModal: React.FC = () => {
                 <span>ترم فعلی</span>
                 <Clock className="w-4 h-4 text-indigo-400" />
               </div>
-              <span className="text-lg font-bold text-slate-100 mt-2">ترم ۴</span>
-              <span className="text-[11px] text-slate-400 font-medium">نیمسال دوم ۱۴۰۳-۱۴۰۴</span>
+              <span className="text-lg font-bold text-slate-100 mt-2">ترم ۵</span>
+              <span className="text-[11px] text-slate-400 font-medium">نیمسال اول ۱۴۰۵-۱۴۰۶</span>
             </div>
 
           </div>

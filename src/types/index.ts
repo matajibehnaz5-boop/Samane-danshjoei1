@@ -10,7 +10,22 @@ export type ActiveModal =
   | 'dropdown' 
   | 'three_dot' 
   | 'close_confirm'
-  | 'profile';
+  | 'profile'
+  | 'change_password'
+  | 'notice_board'
+  | 'sms_notification'
+  | 'course_registration'
+  | 'transcript'
+  | 'weekly_schedule'
+  | 'student_requests'
+  | 'registration_certificate'
+  | 'pay_tuition'
+  | 'financial_statement'
+  | 'transaction_history'
+  | 'dormitory'
+  | 'student_loan'
+  | 'student_id_card'
+  | 'dining';
 
 export interface NotificationItem {
   id: string;
@@ -43,6 +58,7 @@ export interface StudentProfile {
   email?: string;
   phone?: string;
   avatar?: string;
+  role?: 'admin' | 'student';
 }
 
 export interface DashboardContextType {
@@ -58,14 +74,24 @@ export interface DashboardContextType {
   studentProfile: StudentProfile;
   updateStudentProfile: (updated: Partial<StudentProfile>) => void;
   isLoggedIn: boolean;
-  loginMethod: 'SSO' | 'FORM' | null;
+  loginMethod: 'SSO' | 'FORM' | 'GOOGLE' | 'EMAIL' | null;
   handleSsoLogin: (ssoName?: string) => void;
   handleFormLogin: (id: string, pass: string, nameInput?: string) => boolean;
+  loginWithEmailPass: (email: string, pass: string) => Promise<void>;
+  registerWithEmailPass: (email: string, pass: string, name: string, studentId?: string) => Promise<void>;
+  loginWithGoogle: () => Promise<void>;
   handleLogout: () => void;
+  isAuthLoading: boolean;
   toastMessage: string | null;
   showToast: (msg: string) => void;
   instituteName: string;
   setInstituteName: (name: string) => void;
   isCompactFrame: boolean;
   setIsCompactFrame: (compact: boolean | ((prev: boolean) => boolean)) => void;
+  currentPage: 'login' | 'dashboard';
+  setCurrentPage: (page: 'login' | 'dashboard') => void;
+  language: 'fa' | 'en';
+  setLanguage: (lang: 'fa' | 'en') => void;
+  toggleLanguage: () => void;
+  t: (key: any, params?: Record<string, string | number>) => string;
 }

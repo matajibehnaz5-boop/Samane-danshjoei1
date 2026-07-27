@@ -1,0 +1,51 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profile",
+      "description": "Student profiles stored in Firestore",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "studentId": { "type": "string" },
+        "field": { "type": "string" },
+        "term": { "type": "string" },
+        "gpa": { "type": "number" },
+        "creditsPassed": { "type": "number" },
+        "creditsTotal": { "type": "number" },
+        "institute": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "avatar": { "type": "string" }
+      },
+      "required": ["name", "studentId"]
+    },
+    "users/notifications": {
+      "title": "User Notifications",
+      "description": "Notifications for a specific user",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "time": { "type": "string" },
+        "read": { "type": "boolean" },
+        "type": { "type": "string" }
+      },
+      "required": ["title", "message", "read"]
+    },
+    "chatMessages": {
+      "title": "Chat Messages",
+      "description": "Messages exchanged in student chat",
+      "type": "object",
+      "properties": {
+        "sender": { "type": "string" },
+        "avatar": { "type": "string" },
+        "text": { "type": "string" },
+        "time": { "type": "string" },
+        "isMe": { "type": "boolean" },
+        "role": { "type": "string" },
+        "userId": { "type": "string" }
+      },
+      "required": ["sender", "text", "userId"]
+    }
+  }
+}
